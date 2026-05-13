@@ -1,0 +1,66 @@
+┌──────────────────────────────────────────────────────────────┐
+│  Piece  (board.py)                                           │
+│                                                              │
+│  Pure data. No logic.                                        │
+│  Knows:  type (PAWN, KNIGHT...)                              │
+│          colour (WHITE, BLACK)                               │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  Move  (move.py)                                             │
+│                                                              │
+│  Pure data. No logic.                                        │
+│  Knows:  from_square (row, col)                              │
+│          to_square   (row, col)                              │
+│          special flags (castling, en passant, promotion)     │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  Board  (board.py)                                           │
+│                                                              │
+│  Dumb grid. Answers simple factual questions.                │
+│  Knows:  the 8x8 grid of Piece / None                        │
+│  Does:   get_piece(row, col)                                 │
+│          is_empty(row, col)                                  │
+│          in_bounds(row, col)                                 │
+│          apply_move(move)  ← physically moves piece on grid  │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  MoveGenerator  (movegen.py)                                 │
+│                                                              │
+│  All chess rules live here.                                  │
+│  Uses:   Board (to ask factual questions)                    │
+│  Makes:  Move objects                                        │
+│  Does:   get_legal_moves(board, colour)                      │
+│          is_in_check(board, colour)                          │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  Game  (game.py)                                             │
+│                                                              │
+│  The referee. Runs the game loop.                            │
+│  Owns:   Board, MoveGenerator                                │
+│  Does:   tracks whose turn it is                             │
+│          asks MoveGenerator for legal moves                  │
+│          tells Board to apply a move                         │
+│          checks for checkmate / stalemate / draw             │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  terminal.py  (display/)                                     │
+│                                                              │
+│  Only thing that touches the screen.                         │
+│  Uses:   Board (to read state and print it)                  │
+│  Does:   print the board                                     │
+│          read user input, return a Move                      │
+│  Never:  validates moves, knows chess rules                  │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│  main.py                                                     │
+│                                                              │
+│  Entry point. Wires everything together.                     │
+│  Creates Game, starts the loop.                              │
+│  10-20 lines max.                                            │
+└──────────────────────────────────────────────────────────────┘

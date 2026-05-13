@@ -1,0 +1,54 @@
+<mxfile host="65bd71144e">
+    <diagram id="E7pnEgd1CVM8Eqs1G6cT" name="Page-1">
+        <mxGraphModel dx="2065" dy="2004" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <UserObject label="&lt;pre style=&quot;overflow-x: auto; white-space: pre; box-sizing: border-box; border-radius: 4px; max-width: 100%; margin: 0px; padding: 8px; color: rgb(191, 191, 191); font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(25, 26, 27); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;&lt;code style=&quot;font-family: monospace; color: rgb(140, 140, 140); background-color: rgb(38, 38, 38); padding: 0px; border-radius: 3px; word-break: break-word; font-size: 0.9em;&quot;&gt;┌─────────────────────────────────────────────────────┐&#xa;│                     main.py                         │&#xa;│  Creates Game, runs the loop, connects everything   │&#xa;└──────────────────────┬──────────────────────────────┘&#xa;                       │ owns&#xa;┌──────────────────────▼──────────────────────────────┐&#xa;│                   Game  (game.py)                   │&#xa;│  - Whose turn it is                                 │&#xa;│  - Is the game over? (checkmate/stalemate/draw)     │&#xa;│  - Accepts a move, validates it, applies it         │&#xa;│  - Game history (list of past moves)                │&#xa;└───────────┬─────────────────────┬───────────────────┘&#xa;            │ owns                │ owns&#xa;┌───────────▼──────────┐ ┌───────▼───────────────────┐&#xa;│    Board  (board.py) │ │   MoveGenerator            │&#xa;│  - The 8x8 grid      │ │   (movegen.py)             │&#xa;│  - get/set a square  │ │  - Takes a Board           │&#xa;│  - Is square empty?  │ │  - Returns all legal moves │&#xa;│  - Is square in      │ │    for the current player  │&#xa;│    bounds?           │ │  - Handles check detection │&#xa;└───────────┬──────────┘ └────────────────────────────┘&#xa;            │ contains&#xa;┌───────────▼──────────┐&#xa;│   Piece  (board.py)  │&#xa;│  - type (PAWN etc.)  │&#xa;│  - colour            │&#xa;│  - Nothing else      │&#xa;└──────────────────────┘&#xa;&#xa;┌─────────────────────────────────────────────────────┐&#xa;│              Move  (move.py)                        │&#xa;│  - from_square (row, col)                           │&#xa;│  - to_square   (row, col)                           │&#xa;│  - promotion piece (if pawn reaches back rank)      │&#xa;│  - is_castling, is_en_passant (flags)               │&#xa;└─────────────────────────────────────────────────────┘&#xa;&#xa;┌─────────────────────────────────────────────────────┐&#xa;│          display/terminal.py                        │&#xa;│  - Takes a Board, prints it                         │&#xa;│  - Takes user input, returns a Move                 │&#xa;│  - Knows nothing about rules                        │&#xa;└─────────────────────────────────────────────────────┘&lt;/code&gt;&lt;/pre&gt;" id="5">
+                    <mxCell style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                        <mxGeometry x="-310" y="-90" width="400" height="710" as="geometry"/>
+                    </mxCell>
+                </UserObject>
+                <mxCell id="20" style="edgeStyle=none;html=1;" edge="1" parent="1" source="7" target="18">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="Main.py&lt;div&gt;&lt;ol&gt;&lt;li&gt;Creates Game, runs loop, connects everything&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="220" y="-210" width="330" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" style="edgeStyle=none;html=1;" edge="1" parent="1" source="8" target="9">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="15" style="edgeStyle=none;html=1;" edge="1" parent="1" source="8" target="10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="Game (game.py)&lt;br&gt;1.&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font&gt;Whose Turn it is&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(192, 192, 192));&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;2. Is game over&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;3. accepts move, validates, applies&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;4. game history&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="230" y="260" width="280" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" style="edgeStyle=none;html=1;" edge="1" parent="1" source="9" target="11">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="Board (board.py)&lt;div&gt;&lt;font color=&quot;#ffffff&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;Knows:&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;ol&gt;&lt;li&gt;Board&lt;/li&gt;&lt;/ol&gt;Does:&lt;br&gt;&lt;ol&gt;&lt;li&gt;is square empty&lt;/li&gt;&lt;li&gt;is square in bounds&lt;/li&gt;&lt;li&gt;Apply move&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="440" y="480" width="165" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="16" style="edgeStyle=none;html=1;" edge="1" parent="1" source="10" target="12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" value="&lt;div&gt;Move Generator&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Uses:&lt;/div&gt;&lt;div&gt;1. Board&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Makes:&lt;/div&gt;&lt;div&gt;1. Move Objects&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Does:&lt;/div&gt;&lt;div&gt;1. get legal moves&lt;/div&gt;&lt;div&gt;2. is in check?&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="170" y="480" width="180" height="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="Piece&lt;div&gt;&lt;ol&gt;&lt;li&gt;Type&lt;/li&gt;&lt;li&gt;Colour&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="440" y="770" width="170" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="&lt;div&gt;Move&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Knows:&lt;br&gt;&lt;ol&gt;&lt;li&gt;from square&lt;/li&gt;&lt;li&gt;to sqaure&lt;/li&gt;&lt;li&gt;special flags (Castling, en passant, promotion)&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="90" y="740" width="300" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" style="edgeStyle=none;html=1;" edge="1" parent="1" source="18" target="8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" value="&lt;font style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;terminal.py&lt;/font&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Uses:&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;1. Board&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Does:&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;1. Print board&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;2. Read user input, return a Move&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Never: validate / knows rules&lt;/font&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1">
+                    <mxGeometry x="185" y="10" width="400" height="170" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
